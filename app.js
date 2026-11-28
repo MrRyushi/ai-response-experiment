@@ -7,7 +7,7 @@
    or README.md). It looks like:
    https://script.google.com/macros/s/AKfycb.../exec
    ========================================================================== */
-const GOOGLE_SHEETS_WEBHOOK_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxxgI68E4PVH2iX0kIadA_lgsPboHj-_eCpJsCZw4o1YbPsUUFegYju_o-cXs2cA7Y94w/exec";
 
 const RESPONSES_URL = "./responses.txt";   // relative path for Vercel static hosting
 const THINKING_DELAY_MS = 700;             // simulated "generating" delay on Retry

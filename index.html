@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AI Response Study</title>
+  <meta name="description" content="User-experience experiment comparing AI response styles." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2310a37f'/%3E%3Cpath d='M12 5l1.8 4.7L18.5 11.5l-4.7 1.8L12 18l-1.8-4.7L5.5 11.5l4.7-1.8z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ============ Top bar ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-name">Assistant</span>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="Response mode">
+      <button type="button" role="tab" class="mode-btn is-active" data-mode="single" aria-selected="true">Single response</button>
+      <button type="button" role="tab" class="mode-btn" data-mode="double" aria-selected="false">Side-by-side</button>
+    </div>
+
+    <div class="participant-chip" title="Participant ID">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z" fill="currentColor"/></svg>
+      <span id="participantLabel">—</span>
+    </div>
+  </header>
+
+  <!-- ============ Conversation ============ -->
+  <main class="chat" id="chat">
+    <div class="thread" id="thread">
+      <!-- User message -->
+      <div class="msg-row user-row">
+        <div class="user-bubble" id="userPrompt">
+          <p class="prompt-title"><strong>Industrial Engineering Word Problem: Work Measurement and Standard Time</strong></p>
+          <p>A manufacturing company employs 10 workers who produce 400 units during an 8-hour shift. An industrial engineer conducts a time study and determines that the average observed time per unit is 8 minutes. The workers have a performance rating of 100%, and the company applies a 20% allowance for personal needs, fatigue, and unavoidable delays.</p>
+          <p><strong>Question:</strong> What is the standard time required to produce one unit, and how many units should one worker ideally produce during an 8-hour shift?</p>
+        </div>
+      </div>
+
+      <!-- Single-response mode -->
+      <section class="mode-panel" id="singlePanel" data-panel="single">
+        <div class="msg-row assistant-row">
+          <div class="avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z" fill="currentColor"/></svg>
+          </div>
+          <div class="assistant-body">
+            <div class="response-content md" id="singleContent" aria-live="polite"></div>
+            <div class="action-bar">
+              <button type="button" class="icon-btn" id="copyBtn" title="Copy" aria-label="Copy response">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 9h10v10H9zM5 5h10v2H7v8H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="icon-btn retry-btn" id="singleRetryBtn" title="Retry" aria-label="Retry: generate a different response">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Retry</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Side-by-side mode -->
+      <section class="mode-panel" id="doublePanel" data-panel="double" hidden>
+        <div class="compare-head">
+          <div class="avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <h2>Which response do you prefer?</h2>
+            <p class="muted">Responses may take a moment to load. Choose the one you like better, or retry for a new pair.</p>
+          </div>
+        </div>
+
+        <div class="compare-grid" id="compareGrid">
+          <article class="compare-card" data-side="0">
+            <header class="card-head"><span>Response 1</span></header>
+            <div class="response-content md" id="cardContent0"></div>
+            <footer class="card-foot">
+              <button type="button" class="prefer-btn" data-side="0">I prefer this response</button>
+            </footer>
+          </article>
+          <article class="compare-card" data-side="1">
+            <header class="card-head"><span>Response 2</span></header>
+            <div class="response-content md" id="cardContent1"></div>
+            <footer class="card-foot">
+              <button type="button" class="prefer-btn" data-side="1">I prefer this response</button>
+            </footer>
+          </article>
+        </div>
+
+        <div class="action-bar compare-actions">
+          <span class="pref-status" id="prefStatus" aria-live="polite"></span>
+          <button type="button" class="icon-btn retry-btn" id="doubleRetryBtn" title="Retry" aria-label="Retry: show a new pair of responses">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Retry</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ Composer / experiment controls ============ -->
+  <footer class="composer-wrap">
+    <div class="composer">
+      <div class="fake-input" aria-hidden="true">Message input is disabled for this study</div>
+      <div class="finish-row">
+        <button type="button" class="btn btn-secondary" id="downloadBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download Backup Log (.txt)
+        </button>
+        <button type="button" class="btn btn-primary" id="submitBtn" disabled>
+          <span class="btn-label">Submit &amp; Finish Experiment</span>
+        </button>
+      </div>
+      <p class="status-line" id="statusLine" aria-live="polite">Select a preferred response in Side-by-side mode to enable submission.</p>
+    </div>
+  </footer>
+
+  <!-- ============ Start dialog ============ -->
+  <div class="overlay" id="startOverlay">
+    <form class="dialog" id="startForm" autocomplete="off">
+      <h1>Welcome to the study</h1>
+      <p>You'll see an assistant answer an Industrial Engineering question in two modes:</p>
+      <ul>
+        <li><strong>Single response:</strong> one answer at a time. Press <em>Retry</em> as often as you like to see a different answer.</li>
+        <li><strong>Side-by-side:</strong> two answers next to each other. Pick the one you prefer, or press <em>Retry</em> for a new pair.</li>
+      </ul>
+      <p>When you're done exploring both modes, press <strong>Submit &amp; Finish Experiment</strong>.</p>
+      <label for="pidInput">Participant ID</label>
+      <input id="pidInput" name="pid" maxlength="40" required pattern="[A-Za-z0-9 _\-]+" title="Letters, numbers, spaces, - and _ only" />
+      <p class="hint">Use the ID your researcher gave you, or keep the generated one.</p>
+      <button type="submit" class="btn btn-primary btn-block" id="startBtn" disabled>Loading responses…</button>
+      <p class="error" id="loadError" hidden></p>
+    </form>
+  </div>
+
+  <!-- ============ Done dialog ============ -->
+  <div class="overlay" id="doneOverlay" hidden>
+    <div class="dialog dialog-center">
+      <div class="check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h1>Thank you!</h1>
+      <p>Your responses have been submitted. You may now close this tab.</p>
+      <p class="muted small" id="doneSummary"></p>
+      <button type="button" class="btn btn-secondary btn-block" id="doneDownloadBtn">Download Backup Log (.txt)</button>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

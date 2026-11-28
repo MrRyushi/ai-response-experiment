@@ -1,0 +1,184 @@
+# ==========================================================================
+#  Thesis Experiment - Pre-authored AI Responses (2 x 2 x 2 = 8 combinations)
+# ==========================================================================
+#  FORMAT (parsed by app.js):
+#    === RESPONSE: <CODE> ===     starts a block
+#    structure: paragraph | list
+#    length: concise | verbose
+#    orientation: task | social
+#    ---                          separates the metadata from the body
+#    <body text>                  lightweight Markdown: **bold**, ### heading,
+#                                 "- " bullets, "1. " numbered items
+#    === END ===                  closes the block
+#
+#  CODE = <Structure><Length><Orientation>
+#    Structure:   P = Paragraph-based   L = List-based
+#    Length:      C = Concise           V = Verbose
+#    Orientation: T = Task-oriented     S = Social-oriented
+#
+#  Lines starting with "#" OUTSIDE a block are comments and are ignored.
+#  Every response must reach: Standard Time = 10 minutes per unit,
+#  Ideal Output = 48 units per worker per 8-hour shift.
+#  (Allowance is applied as a fraction of total time: ST = NT / (1 - A).)
+# ==========================================================================
+
+
+=== RESPONSE: P-C-T ===
+structure: paragraph
+length: concise
+orientation: task
+---
+The standard time is **10 minutes per unit**. With a 100% performance rating, the normal time equals the observed time of 8 minutes. Applying the 20% allowance as a share of total working time gives 8 ÷ (1 − 0.20) = 10 minutes. Over an 8-hour shift (480 minutes), one worker should ideally produce 480 ÷ 10 = **48 units per worker per shift**.
+=== END ===
+
+
+=== RESPONSE: P-C-S ===
+structure: paragraph
+length: concise
+orientation: social
+---
+Great question, and you're closer to the answer than you might think! Since the workers are rated at exactly 100%, the normal time stays at 8 minutes. Once we account for the 20% allowance (people need breaks and recovery time, after all), the standard time becomes 8 ÷ (1 − 0.20) = **10 minutes per unit**. That means over an 8-hour shift of 480 minutes, each worker can comfortably aim for 480 ÷ 10 = **48 units per shift**. Hope that makes things clearer, and good luck with the rest of your problem set!
+=== END ===
+
+
+=== RESPONSE: P-V-T ===
+structure: paragraph
+length: verbose
+orientation: task
+---
+To solve this problem, we need to move from the observed time recorded in the time study to the normal time, and then from the normal time to the standard time by incorporating allowances. Once the standard time is known, the ideal output per worker follows directly from the length of the shift.
+
+The first step is to compute the normal time, which adjusts the observed time for the pace of the worker being studied. Normal time is calculated as observed time multiplied by the performance rating. Because the performance rating is 100%, the worker is assumed to be working at exactly the normal pace, so the normal time is 8 minutes × 1.00 = 8 minutes per unit. No adjustment is necessary in this case.
+
+The second step is to apply the allowance. Allowances account for personal needs, fatigue, and unavoidable delays, which reduce the portion of the shift that can be spent on productive work. When the allowance is expressed as a percentage of the total working time, standard time is calculated as normal time divided by (1 − allowance). Substituting the values gives 8 ÷ (1 − 0.20) = 8 ÷ 0.80 = **10 minutes per unit**. This means that, once allowances are built in, each unit should be budgeted 10 minutes of a worker's time.
+
+The third step is to determine the ideal output per worker. An 8-hour shift contains 8 × 60 = 480 minutes. Dividing the available time by the standard time yields 480 ÷ 10 = **48 units per worker per shift**. For context, the company currently produces 400 units with 10 workers, which is 40 units per worker. Compared with the standard of 48 units, the workforce is operating at about 40 ÷ 48 ≈ 83.3% of the standard output, which may justify a closer look at methods, scheduling, or material flow.
+
+In summary, the standard time required to produce one unit is 10 minutes, and one worker should ideally produce 48 units during an 8-hour shift.
+=== END ===
+
+
+=== RESPONSE: P-V-S ===
+structure: paragraph
+length: verbose
+orientation: social
+---
+What a great problem to work through! Work measurement questions like this one can look intimidating at first, but they really come down to a few logical steps, and I'm happy to walk through them with you. Let's take it one piece at a time so everything feels clear and connected.
+
+We'll start with the normal time, which is simply the observed time adjusted for how fast the worker was going during the study. The formula is observed time multiplied by the performance rating. Here's the nice part: since the workers are rated at 100%, they're working at a perfectly normal pace, so nothing changes. The normal time is 8 minutes × 1.00 = 8 minutes per unit. Easy so far, right?
+
+Next comes the allowance, and this is where we remember that the people doing the work are human. Everyone needs time for personal needs, a moment to recover from fatigue, and patience for the occasional unavoidable delay. Because the 20% allowance is a share of the total working time, we divide the normal time by (1 − 0.20). That gives us 8 ÷ 0.80 = **10 minutes per unit** as the standard time. I always like to think of this as the "fair" time: it gives workers realistic breathing room while still keeping production on track.
+
+Now for the second part of your question. An 8-hour shift has 8 × 60 = 480 minutes. If each unit takes a standard 10 minutes, then one worker should ideally produce 480 ÷ 10 = **48 units per shift**. Here's an interesting observation you might enjoy: right now the 10 workers produce 400 units, which works out to 40 units each. That's about 83.3% of the 48-unit standard, so there may be a friendly opportunity to support the team with better methods or fewer interruptions.
+
+So, to wrap it all up: the standard time is 10 minutes per unit, and each worker should ideally produce 48 units in an 8-hour shift. You're doing a wonderful job tackling this topic, so feel free to ask if you'd like to try a similar problem together!
+=== END ===
+
+
+=== RESPONSE: L-C-T ===
+structure: list
+length: concise
+orientation: task
+---
+1. **Normal time** = 8 min × 100% = 8 minutes
+2. **Standard time** = 8 ÷ (1 − 0.20) = **10 minutes per unit**
+3. **Shift length** = 8 h × 60 = 480 minutes
+4. **Ideal output** = 480 ÷ 10 = **48 units per worker per shift**
+=== END ===
+
+
+=== RESPONSE: L-C-S ===
+structure: list
+length: concise
+orientation: social
+---
+Happy to help with this one! Here's the quick breakdown:
+
+1. **Normal time:** 8 min × 100% = 8 minutes, since your workers are right on pace.
+2. **Standard time:** 8 ÷ (1 − 0.20) = **10 minutes per unit**, giving everyone fair room for breaks.
+3. **Shift length:** 8 h × 60 = 480 minutes.
+4. **Ideal output:** 480 ÷ 10 = **48 units per worker per shift**.
+
+You've got this, so let me know if you'd like to try another one together!
+=== END ===
+
+
+=== RESPONSE: L-V-T ===
+structure: list
+length: verbose
+orientation: task
+---
+### Given data
+- Number of workers: 10
+- Current output: 400 units per 8-hour shift
+- Average observed time: 8 minutes per unit
+- Performance rating: 100%
+- Allowance (personal needs, fatigue, unavoidable delays): 20% of total working time
+
+### Step 1: Compute the normal time
+- Formula: Normal Time = Observed Time × Performance Rating
+- Calculation: 8 min × 1.00 = 8 minutes per unit
+- Interpretation: A 100% rating means the operator works at normal pace, so no pace adjustment is required.
+
+### Step 2: Compute the standard time
+- Formula (allowance as a fraction of total time): Standard Time = Normal Time ÷ (1 − Allowance)
+- Calculation: 8 ÷ (1 − 0.20) = 8 ÷ 0.80
+- Result: **10 minutes per unit**
+- Interpretation: 8 minutes are productive work and 2 minutes cover allowances for each unit.
+
+### Step 3: Compute the ideal output per worker
+- Available time per shift: 8 hours × 60 = 480 minutes
+- Formula: Ideal Output = Available Time ÷ Standard Time
+- Calculation: 480 ÷ 10
+- Result: **48 units per worker per shift**
+
+### Step 4: Compare with actual performance
+- Actual output per worker: 400 ÷ 10 = 40 units
+- Efficiency vs. standard: 40 ÷ 48 ≈ 83.3%
+- Implication: The line is producing roughly 16.7% below standard; review methods, delays, and material flow.
+
+### Final answer
+- **Standard time:** 10 minutes per unit
+- **Ideal output:** 48 units per worker per 8-hour shift
+=== END ===
+
+
+=== RESPONSE: L-V-S ===
+structure: list
+length: verbose
+orientation: social
+---
+Ooh, a work measurement problem, one of my favorites! Let's break it down together step by step. Don't worry, it's much friendlier than it looks.
+
+### What we know
+- There are 10 hardworking folks on the team.
+- Together they currently make 400 units in an 8-hour shift.
+- The time study found an average of 8 minutes per unit.
+- Their performance rating is 100%, meaning they're working at a perfectly normal pace.
+- The company gives a 20% allowance for personal needs, fatigue, and unavoidable delays, because everyone deserves a breather!
+
+### Step 1: Find the normal time
+- We multiply the observed time by the performance rating.
+- 8 min × 1.00 = 8 minutes per unit.
+- Nice and simple: since the team is right on pace, nothing changes here.
+
+### Step 2: Find the standard time
+- The allowance is a share of the total working time, so we divide by (1 − 0.20).
+- 8 ÷ 0.80 = **10 minutes per unit**.
+- Think of it this way: 8 minutes of focused work plus 2 minutes of well-earned breathing room for every unit.
+
+### Step 3: Find the ideal output per worker
+- An 8-hour shift gives us 8 × 60 = 480 minutes.
+- 480 ÷ 10 = **48 units per worker per shift**.
+- That's a realistic, fair target that respects the team's need for rest.
+
+### A little bonus insight
+- Right now each worker makes 400 ÷ 10 = 40 units.
+- That's about 40 ÷ 48 ≈ 83.3% of the standard, so there's a great opportunity to support the team with smoother processes or fewer interruptions.
+
+### Putting it all together
+- **Standard time:** 10 minutes per unit
+- **Ideal output:** 48 units per worker per 8-hour shift
+
+You're doing awesome working through this! Feel free to reach out if you'd like to practice another problem together.
+=== END ===

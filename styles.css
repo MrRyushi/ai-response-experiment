@@ -206,7 +206,7 @@ body.mode-double .user-row { max-width: var(--chat-width); margin-left: auto; ma
 .retry-btn { border: 1px solid var(--border); padding: 6px 12px; }
 .icon-btn.copied { color: var(--accent); }
 
-/* ---------- Side-by-side ---------- */
+/* ---------- Paired Response ---------- */
 .compare-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
 .compare-head h2 { margin: 2px 0 2px; font-size: 18px; font-weight: 650; }
 .muted { color: var(--text-muted); }

@@ -248,7 +248,7 @@ async function onSingleRetry() {
 }
 
 /* ==========================================================================
-   SIDE-BY-SIDE MODE
+   PAIRED RESPONSE MODE
    All C(8,2) = 28 unique pairs of DIFFERENT combinations are shuffled into a
    deck (left/right placement randomised per pair). Retry deals the next pair;
    when the deck runs out it is reshuffled, never repeating the pair just shown.
@@ -385,7 +385,7 @@ function updateSubmitState() {
   if (!state.submitting && !state.submitted) {
     setStatus(state.double.preferred
       ? "Ready to submit. You can keep exploring both modes first if you like."
-      : "Select a preferred response in Side-by-side mode to enable submission.");
+      : "Select a preferred response in Paired Response mode to enable submission.");
   }
 }
 
@@ -435,7 +435,7 @@ async function onSubmit() {
     el.submitBtn.innerHTML = '<span class="btn-label">Submitted ✓</span>';
     setStatus("Submitted successfully. Thank you!", "ok");
     el.doneSummary.textContent =
-      `Participant ${payload.participantId} · Single-mode retries: ${payload.singleRetries} · Side-by-side retries: ${payload.doubleRetries}`;
+      `Participant ${payload.participantId} · Single-mode retries: ${payload.singleRetries} · Paired Response retries: ${payload.doubleRetries}`;
     el.doneOverlay.hidden = false;
   } catch (err) {
     clearTimeout(timer);

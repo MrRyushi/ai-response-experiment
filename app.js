@@ -202,7 +202,7 @@ function plainText(src) {
 const THINKING_HTML = '<div class="thinking" aria-label="Generating response"><span></span><span></span><span></span></div>';
 
 /* ==========================================================================
-   SINGLE-RESPONSE MODE
+   SINGLE RESPONSE MODE
    Each session starts on a random permutation of all 8 combinations. Retry
    steps through it; when exhausted, a new permutation is drawn whose first
    item is never the response just shown (no immediate repeats).
@@ -435,7 +435,7 @@ async function onSubmit() {
     el.submitBtn.innerHTML = '<span class="btn-label">Submitted ✓</span>';
     setStatus("Submitted successfully. Thank you!", "ok");
     el.doneSummary.textContent =
-      `Participant ${payload.participantId} · Single-mode retries: ${payload.singleRetries} · Paired Response retries: ${payload.doubleRetries}`;
+      `Participant ${payload.participantId} · Single Response retries: ${payload.singleRetries} · Paired Response retries: ${payload.doubleRetries}`;
     el.doneOverlay.hidden = false;
   } catch (err) {
     clearTimeout(timer);

@@ -28,7 +28,7 @@ Every response arrives at **Standard Time = 10 minutes per unit** and **Ideal Ou
 
 ### Cycling logic
 
-- **Single-response mode:** a random order of all 8 combinations is drawn per session. Each Retry shows the next one. When all 8 have been shown, a new random order is drawn and its first response is never the one just shown.
+- **Single Response mode:** a random order of all 8 combinations is drawn per session. Each Retry shows the next one. When all 8 have been shown, a new random order is drawn and its first response is never the one just shown.
 - **Paired Response mode:** all 28 unique pairs of *different* combinations are shuffled, with left/right position randomized. Each Retry shows the next pair, and the deck reshuffles without repeating the last pair.
 - The last "I prefer this response" choice is the one recorded. Submit is enabled once a preference exists.
 
